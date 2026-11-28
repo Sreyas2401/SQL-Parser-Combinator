@@ -41,3 +41,7 @@ These functions are based off the following blog about parser combinators: https
 ## TODO
 - Expand Grammar and types
 - Add better error handling instead of `std::nullopt`
+
+## License
+
+MIT. See [LICENSE](LICENSE).
