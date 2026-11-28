@@ -1,5 +1,15 @@
 # SQL Parser Combinator
 
+## Code layout
+
+- `types.h` defines the SQL AST.
+- `parserCombinators.h` defines the generic parser result, `pSeq`, `pMap`, and `pCombine`.
+- `sqlParserCombinator.h` is the public SQL parser header; it declares input, expression, clause, and statement parsers.
+- `sqlParserCombinator.cpp` implements input parsers such as identifiers and literals.
+- `sqlGrammar.cpp` implements expression precedence and the `SELECT` statement parser.
+- `tests.cpp` checks input parsers, composition, and AST structure.
+- `examples/` contains a runnable query and its printed AST tree.
+
 ## Define the grammar or the types for SQL Parser Combinator
 1. SELECT
 2. FROM
@@ -19,3 +29,15 @@
 These functions are based off the following blog about parser combinators: https://t3.at/blog/parser-combinators/
 
 ## Build the SQL AST
+
+- `parseSql(query)` now returns `std::optional<SelectStatement>`. It accepts one select item (an expression or `*`), one table, and an optional `WHERE` clause.
+- Arithmetic supports `+`, `-`, `*`, `/`, and parentheses. 
+    - Multiplication and division bind before addition and subtraction.
+- Predicates support comparisons, `NOT`, `AND`, `OR`, and parentheses. 
+    - comparisons bind before `NOT`, then `AND`, then `OR`. 
+- The parser rejects leftover input, apart from whitespace and one optional trailing semicolon.
+- The current parser reports failure as `std::nullopt`.
+
+## TODO
+- Expand Grammar and types
+- Add better error handling instead of `std::nullopt`
